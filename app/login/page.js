@@ -47,6 +47,9 @@ export default async function LoginPage({ searchParams }) {
         <p className={styles.hint}>
           No account yet? Ask the newsroom administrator to add you.
         </p>
+        <p className={styles.hint}>
+          <Link href="/forgot-password">Forgot your password?</Link>
+        </p>
         <p className={styles.back}>
           <Link href="/">Back to the front page</Link>
         </p>
