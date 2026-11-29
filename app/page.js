@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { buildFrontPage } from '@/lib/frontpage'
 import { articleImageUrl, getFeaturedArticle } from '@/lib/content'
-import { SITE_NAME, sectionKicker, siteUrl } from '@/lib/site'
+import { SITE_NAME, sectionKicker, siteUrl, fallbackCoverImage } from '@/lib/site'
 import BreakingBar from '@/components/BreakingBar'
 import StoryCard from '@/components/StoryCard'
 import SectionHeader from '@/components/SectionHeader'
@@ -21,7 +21,7 @@ export async function generateMetadata() {
   const description = lead
     ? lead.dek || `${lead.title} — ${SITE_NAME}`
     : 'Breaking news and analysis from Kenya, Africa and the world. Politics, business, technology, sport, culture and opinion, reported from Nairobi by Trending News Kenya.'
-  const image = lead ? articleImageUrl(lead) : `${base}/og-default.png`
+  const image = lead ? articleImageUrl(lead) : fallbackCoverImage()
 
   return {
     title,

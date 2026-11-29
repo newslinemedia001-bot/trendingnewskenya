@@ -16,6 +16,7 @@ import {
   remoteImageUrl,
   sectionLabel,
   siteUrl,
+  fallbackCoverImage,
 } from '@/lib/site'
 import ArticleBody from '@/components/ArticleBody'
 import ShareBar from '@/components/ShareBar'
@@ -238,6 +239,10 @@ export default async function ArticlePage({ params }) {
                 className={styles.heroImg}
                 style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
                 referrerPolicy="no-referrer"
+                onError={(event) => {
+                  const fb = fallbackCoverImage()
+                  if (fb && event.currentTarget.src !== fb) event.currentTarget.src = fb
+                }}
               />
             ) : (
               <Image
@@ -247,6 +252,10 @@ export default async function ArticlePage({ params }) {
                 sizes="(max-width: 1320px) 100vw, 1320px"
                 className={styles.heroImg}
                 priority
+                onError={(event) => {
+                  const fb = fallbackCoverImage()
+                  if (fb && event.currentTarget.src !== fb) event.currentTarget.src = fb
+                }}
               />
             )}
           </div>

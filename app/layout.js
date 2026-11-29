@@ -1,7 +1,7 @@
 import localFont from 'next/font/local'
 import './globals.css'
 import SiteChrome from '@/components/SiteChrome'
-import { SITE_NAME, SITE_DESCRIPTION, SITE_TAGLINE, siteUrl } from '@/lib/site'
+import { SITE_NAME, SITE_DESCRIPTION, SITE_TAGLINE, siteUrl, fallbackCoverImage } from '@/lib/site'
 import { getFeaturedArticle, articleImageUrl } from '@/lib/content'
 
 const serif = localFont({
@@ -25,7 +25,7 @@ const sans = localFont({
 export async function generateMetadata() {
   const base = siteUrl()
   const leading = await getFeaturedArticle()
-  const ogImage = leading ? articleImageUrl(leading) : `${base}/og-default.png`
+  const ogImage = leading ? articleImageUrl(leading) : fallbackCoverImage()
 
   return {
     metadataBase: new URL(base),
