@@ -2,7 +2,12 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { relativeTime, remoteImageUrl, sectionLabel, fallbackCoverImage } from '@/lib/site'
+import {
+  relativeTime,
+  remoteImageUrl,
+  sectionLabel,
+  applyFallbackImage,
+} from '@/lib/site'
 import styles from './Stories.module.css'
 
 function Meta({ article, variant }) {
@@ -37,6 +42,7 @@ export default function StoryCard({
   const href = article.href || `/news/${article.slug}`
   const remote = Boolean(article.remoteImage)
   const showImage = article.image && !['text', 'opinion'].includes(variant)
+
   const imageSizes =
     sizes ||
     (variant === 'lead'
@@ -60,10 +66,7 @@ export default function StoryCard({
               className={`${styles.mediaImg} ${styles.mediaImgFill}`}
               loading={priority ? 'eager' : 'lazy'}
               referrerPolicy="no-referrer"
-              onError={(event) => {
-                const fb = fallbackCoverImage()
-                if (fb && event.currentTarget.src !== fb) event.currentTarget.src = fb
-              }}
+              onError={(event) => applyFallbackImage(event.currentTarget)}
             />
           </Link>
         ) : (
@@ -75,10 +78,7 @@ export default function StoryCard({
               sizes={imageSizes}
               className={styles.mediaImg}
               priority={priority}
-              onError={(event) => {
-                const fb = fallbackCoverImage()
-                if (fb && event.currentTarget.src !== fb) event.currentTarget.src = fb
-              }}
+              onError={(event) => applyFallbackImage(event.currentTarget)}
             />
           </Link>
         ))}

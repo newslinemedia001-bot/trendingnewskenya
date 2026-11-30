@@ -1,6 +1,7 @@
 import localFont from 'next/font/local'
 import './globals.css'
 import SiteChrome from '@/components/SiteChrome'
+import ImageFallback from '@/components/ImageFallback'
 import { SITE_NAME, SITE_DESCRIPTION, SITE_TAGLINE, siteUrl, fallbackCoverImage } from '@/lib/site'
 import { getFeaturedArticle, articleImageUrl } from '@/lib/content'
 
@@ -166,6 +167,7 @@ export default function RootLayout({ children }) {
           crossOrigin="anonymous"
         />
         <SiteChrome>{children}</SiteChrome>
+        <ImageFallback />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
