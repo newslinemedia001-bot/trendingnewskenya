@@ -3,9 +3,9 @@ import { SITE_NAME, siteUrl } from '@/lib/site'
 import StoryCard from '@/components/StoryCard'
 import styles from '@/app/inner.module.css'
 
-// Render per request so the page always shows the stored archive as it is.
-export const dynamic = 'force-dynamic'
-export const fetchCache = 'force-no-store'
+// Cache the rendered page with ISR so Supabase is read at most once per
+// revalidation window, not on every visitor's request.
+export const revalidate = 300
 
 export const metadata = {
   title: 'The wire — headlines from other newsrooms',

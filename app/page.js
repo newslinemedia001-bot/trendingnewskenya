@@ -10,9 +10,9 @@ import MostRead from '@/components/MostRead'
 import NewsletterBand from '@/components/NewsletterBand'
 import styles from './page.module.css'
 
-// Render per request so opening the site always runs a fresh wire sync.
-export const dynamic = 'force-dynamic'
-export const fetchCache = 'force-no-store'
+// Cache the rendered front page with ISR so Supabase is read at most once per
+// revalidation window, not on every visitor's request.
+export const revalidate = 60
 
 export async function generateMetadata() {
   const lead = await getFeaturedArticle()

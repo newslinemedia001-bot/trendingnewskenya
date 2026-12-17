@@ -22,7 +22,7 @@ import StoryCard from '@/components/StoryCard'
 import MostRead from '@/components/MostRead'
 import styles from '@/app/article.module.css'
 
-export const revalidate = 60
+export const revalidate = 300
 
 export async function generateMetadata({ params }) {
   const { slug } = await params

@@ -1,9 +1,8 @@
 import { articleImageUrl, getAllArticles } from '@/lib/content'
 import { siteUrl } from '@/lib/site'
 
-export const dynamic = 'force-dynamic'
-// Supabase reads go through fetch: never reuse a cached response.
-export const fetchCache = 'force-no-store'
+// Cache the feed briefly so RSS pollers do not read Supabase on every request.
+export const revalidate = 300
 
 function esc(value) {
   return String(value ?? '')
@@ -70,9 +69,9 @@ export async function GET() {
       'Content-Type': 'application/rss+xml; charset=utf-8',
       // Readers and the CDN must always ask the server for the current set:
       // a cached copy is why the feed kept showing yesterday's stories.
-      'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
-      'CDN-Cache-Control': 'no-store',
-      'Netlify-CDN-Cache-Control': 'no-store',
+      'Cache-Control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=600',
+      'CDN-Cache-Control': 'max-age=300, stale-while-revalidate=600',
+      'Netlify-CDN-Cache-Control': 'max-age=300, stale-while-revalidate=600',
     },
   })
 }

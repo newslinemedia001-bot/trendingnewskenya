@@ -101,7 +101,8 @@ export async function GET(request) {
         Referer: refererFor(target.hostname) || `${target.origin}/`,
       },
       redirect: 'follow',
-      cache: 'no-store',
+      // Cache the publisher image for a day so repeat visitors do not re-fetch.
+      next: { revalidate: 86400 },
       signal: AbortSignal.timeout(30000),
     })
 

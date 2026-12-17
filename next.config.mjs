@@ -5,6 +5,12 @@ const nextConfig = {
   cacheComponents: false,
   images: {
     formats: ['image/avif', 'image/webp'],
+    // Supabase Storage egress is billed each time the optimizer downloads an
+    // original cover. Cache optimized variants for a year and request fewer
+    // widths so each original is fetched once per size, not on every visit.
+    minimumCacheTTL: 31536000,
+    deviceSizes: [640, 750, 1080, 1200, 1920],
+    imageSizes: [64, 96, 128, 256, 384],
     remotePatterns: [
       // Lead images live in this project's Supabase Storage bucket.
       ...supabasePatterns(),
